@@ -1,0 +1,16 @@
+* text=auto
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.bas text eol=crlf
+*.vba text eol=crlf
+*.xml text eol=crlf
+*.json text eol=lf
+*.md text eol=lf
+
+*.png binary
+*.jpg binary
+*.ppam binary
+*.exe binary
+*.zip binary

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabSciPanel" label="SciPanel" keytip="Z" insertAfterMso="TabHome">
+        <group id="grpLayout" label="组图排版">
+          <button id="btnGrid" label="一键组图" size="large" image="icGrid" onAction="SF_OnGrid" keytip="G" screentip="一键组图 / 网格重排" supertip="将选中的多张图片按行×列自动排成规范网格，可统一缩放、自动添加 A/B/C 面板标签并组合为整体。"/>
+          <button id="btnRow" label="横向排列" showImage="false" onAction="SF_OnRow" screentip="横向排列" supertip="按输入的间距把选中对象排成一行，顶部对齐。"/>
+          <button id="btnCol" label="纵向排列" showImage="false" onAction="SF_OnCol" screentip="纵向排列" supertip="按输入的间距把选中对象排成一列，左侧对齐。"/>
+          <button id="btnSameW" label="同宽" showImage="false" onAction="SF_OnSameWidth" screentip="统一宽度" supertip="以左上角第一张图片为基准，把其余图片等比缩放到相同宽度。"/>
+          <button id="btnSameH" label="同高" showImage="false" onAction="SF_OnSameHeight" screentip="统一高度" supertip="以左上角第一张图片为基准，把其余图片等比缩放到相同高度。"/>
+          <button id="btnSameSize" label="同尺寸" showImage="false" onAction="SF_OnSameSize" screentip="统一大小" supertip="把选中图片的宽高都设为左上角第一张图片的宽高（可能改变比例）。"/>
+          <menu id="mnuAlign" label="对齐与分布" size="large" image="icAlign" screentip="对齐与分布" supertip="左/中/右、顶/中/底对齐，水平/垂直等距分布，居中于幻灯片，以及组合与层级调整。">
+            <button id="btnAlignLeft" label="左对齐" onAction="SF_OnAlignLeft"/>
+            <button id="btnAlignCenterH" label="水平居中" onAction="SF_OnAlignCenterH"/>
+            <button id="btnAlignRight" label="右对齐" onAction="SF_OnAlignRight"/>
+            <button id="btnAlignTop" label="顶部对齐" onAction="SF_OnAlignTop"/>
+            <button id="btnAlignCenterV" label="垂直居中" onAction="SF_OnAlignCenterV"/>
+            <button id="btnAlignBottom" label="底部对齐" onAction="SF_OnAlignBottom"/>
+            <menuSeparator id="sepAlign1"/>
+            <button id="btnDistH" label="水平等距分布" onAction="SF_OnDistributeH" screentip="水平等距分布" supertip="至少选中 3 个对象，两端保持不动，中间对象按等间距分布。"/>
+            <button id="btnDistV" label="垂直等距分布" onAction="SF_OnDistributeV" screentip="垂直等距分布" supertip="至少选中 3 个对象，两端保持不动，中间对象按等间距分布。"/>
+            <button id="btnCenterSlide" label="居中于幻灯片" onAction="SF_OnCenterSlide"/>
+            <menuSeparator id="sepAlign2"/>
+            <button id="btnGroup2" label="组合" onAction="SF_OnGroup"/>
+            <button id="btnUngroup2" label="取消组合" onAction="SF_OnUngroup"/>
+            <button id="btnFront2" label="置于顶层" onAction="SF_OnBringFront"/>
+            <button id="btnBack2" label="置于底层" onAction="SF_OnSendBack"/>
+          </menu>
+        </group>
+        <group id="grpAnno" label="标注">
+          <button id="btnLabel" label="添加标签" size="large" image="icLabel" onAction="SF_OnLabel" keytip="A" screentip="添加面板标签" supertip="为图片添加 A/B/C、a/b/c、1/2/3、01/02/03 序号标签，支持前缀、起始序号、位置及四种标签样式。未选中图片时处理当前页全部图片。"/>
+          <button id="btnCaption" label="图注/标题" size="large" image="icCaption" onAction="SF_OnCaption" keytip="C" screentip="添加图注 / 图片标题" supertip="为图片添加图注或标题：留空自动编号（Figure 1、Figure 2…），用 {n} 插入图号，可设置字体、字号、位置并与图片组合。"/>
+          <button id="btnCallout" label="箭头/标注框" showImage="false" onAction="SF_OnCallout" screentip="箭头 / 圆角标注框" supertip="先选中要标注或指向的对象，再添加圆角标注框、指向箭头或两者组合；可设置文字、方向、颜色、字号、间距与线宽，自动组合为一个整体。"/>
+          <button id="btnLegend" label="生成图例" showImage="false" onAction="SF_OnLegend" screentip="生成图例" supertip="从选中彩色形状的填充色、期刊配色或荧光通道配色生成图例；支持横向/纵向、圆角方块/圆形/短线标记，可放在四角、页面中央或选中对象右侧。"/>
+          <button id="btnUpdateLabel" label="更新标签" showImage="false" onAction="SF_OnUpdateLabel" screentip="按图片阅读顺序更新已有面板标签" supertip="不改变样式、位置与前缀，仅按图片从左到右、从上到下重新编号已有面板标签。"/>
+          <button id="btnRenumberFig" label="更新图号" showImage="false" onAction="SF_OnRenumberFigure" screentip="全篇重新编号自动图注" supertip="按幻灯片顺序与阅读顺序，将本插件创建的自动编号图注重新编号为 Figure 1、2、3…，可用于修复跳号或重复。"/>
+          <menu id="mnuClean" label="清除标注" size="large" image="icClean" screentip="清除本页标注" supertip="按类型清除当前幻灯片上由本插件生成的标签、图注、显著性标注、标尺或放大图。">
+            <button id="btnCleanLabel" label="清除本页面板标签" onAction="SF_OnCleanLabels"/>
+            <button id="btnCleanCaption" label="清除本页图注/标题" onAction="SF_OnCleanCaption"/>
+            <button id="btnCleanSignif" label="清除本页显著性标注" onAction="SF_OnCleanSignif"/>
+            <button id="btnCleanScale" label="清除本页图片标尺" onAction="SF_OnCleanScale"/>
+            <button id="btnCleanInset" label="清除本页放大图（含选区框）" onAction="SF_OnCleanInset"/>
+          </menu>
+        </group>
+        <group id="grpAdvanced" label="排版与素材">
+          <button id="btnMarkdown" label="Markdown/公式" size="large" image="icCaption" onAction="SF_OnMarkdown" keytip="M" screentip="Markdown 富文本 / LaTeX 公式" supertip="插入或转换 Markdown（# 标题、**加粗**、*斜体*、`代码`、列表、引用），将 LaTeX 公式渲染为透明 PNG，或将文本框/标签转为黑底白字。"/>
+          <button id="btnLibrary" label="素材库" size="large" image="icLabel" onAction="SF_OnLibrary" keytip="S" screentip="本地素材库（收藏与复用）" supertip="把选中的图片、形状或组合收藏为 300DPI PNG 素材，随时插入当前幻灯片居中位置，支持分类与删除。"/>
+          <button id="btnTemplate" label="拼图模板…" showImage="false" onAction="SF_OnTemplate" keytip="T" screentip="拼图模板布局" supertip="多选图片后按模板排版：等分网格、单行、单列、主图在左+右侧小图栏、主图在上+下方小图行，可统一间距/总宽并添加面板标签与组合。"/>
+          <button id="btnColorTools" label="科研配色…" showImage="false" onAction="SF_OnColorTools" keytip="F" screentip="科研配色与色盲模拟" supertip="Nature/Science/Cell/Lancet/Okabe-Ito/Tol Bright/灰度等期刊配色，套用到形状填充或文字；并可生成红色盲、绿色盲、蓝色盲、全色盲模拟副本。"/>
+        </group>
+        <group id="grpAdjust" label="图像调整">
+          <button id="btnAdjust" label="批量调色" size="large" image="icAdjust" onAction="SF_OnAdjust" screentip="批量调整亮度 / 对比度" supertip="输入亮度和对比度百分比，对选中图片（未选中则当前页全部图片）统一调整；可勾选设为绝对值或基于当前值增减。"/>
+          <button id="btnImgBatch" label="批量变换…" showImage="false" onAction="SF_OnImgBatch" screentip="批量旋转/翻转与图像增强" supertip="对选中图片（未选中则当前页全部图片）批量旋转/翻转、灰度化、反相、自动对比度（色阶拉伸）与白平衡（灰度世界）；处理时可显示进度并按 Esc 取消。"/>
+          <button id="btnBUp" label="亮度 +5%" showImage="false" onAction="SF_OnBrightUp"/>
+          <button id="btnBDown" label="亮度 -5%" showImage="false" onAction="SF_OnBrightDown"/>
+          <button id="btnCUp" label="对比度 +5%" showImage="false" onAction="SF_OnContrastUp"/>
+          <button id="btnCDown" label="对比度 -5%" showImage="false" onAction="SF_OnContrastDown"/>
+          <button id="btnAReset" label="重置调色" showImage="false" onAction="SF_OnAdjustReset" screentip="重置亮度 / 对比度" supertip="把选中图片（未选中则当前页全部图片）的亮度/对比度恢复为原始值。"/>
+          <button id="btnPseudo" label="伪彩…" showImage="false" onAction="SF_OnPseudo" screentip="伪彩（LUT 映射）" supertip="把选中图片按亮度映射为 13 种伪彩：Fire、Viridis、Plasma、Inferno、Magma、Cividis、Turbo、Jet、Rainbow、CoolWarm、Hot、灰度/反相；支持进度提示与 Esc 取消，保留位置/裁剪/边框。"/>
+          <button id="btnMerge" label="通道合并…" showImage="false" onAction="SF_OnMerge" screentip="多通道合并" supertip="选中 2 或 3 张同尺寸灰度/荧光图，提供 DAPI/GFP/RFP/mCherry/CFP/YFP/Cy5 等常用通道预设，可调颜色与强度；支持进度提示与 Esc 取消，源图片保留。"/>
+          <button id="btnInset" label="制作放大图" size="large" image="icZoom" onAction="SF_OnInset" screentip="制作放大图（局部放大插图）" supertip="先选中要放大的图片并点击此按钮，在弹窗预览图上直接拖动框选区域；可选自动匹配主图高度/宽度或手动设置倍数，生成带边框、连接线和倍数的局部放大图。"/>
+          <button id="btnScale" label="添加标尺" size="large" image="icRuler" onAction="SF_OnScale" screentip="添加图片标尺（比例尺）" supertip="支持按图片宽度比例或按选中的参考线条定标，可设置单位、位置、颜色、线宽、文字、端线和半透明底衬。"/>
+        </group>
+        <group id="grpCrop" label="裁剪与格式">
+          <button id="btnCropCopy" label="复制裁剪" size="large" image="icCropCopy" onAction="SF_OnCropCopy" screentip="复制裁剪范围" supertip="记录选中图片当前的裁剪范围（左/右/上/下比例），供其他图片套用。"/>
+          <button id="btnCropPaste" label="粘贴裁剪" size="large" image="icCropPaste" onAction="SF_OnCropPaste" screentip="粘贴裁剪范围" supertip="把已复制的裁剪范围套用到选中图片（未选中则当前页全部图片）。"/>
+          <button id="btnCopyFmt" label="复制格式" showImage="false" onAction="SF_OnCopyFormat" screentip="复制图片格式" supertip="复制图片的裁剪范围、亮度/对比度与边框样式，可跨幻灯片/文档使用。"/>
+          <button id="btnPasteFmt" label="粘贴格式" showImage="false" onAction="SF_OnPasteFormat" screentip="粘贴图片格式" supertip="把已复制的图片格式套用到选中图片。"/>
+          <button id="btnCropAspect" label="裁剪比例…" showImage="false" onAction="SF_OnCropAspect" screentip="统一裁剪为指定比例" supertip="按 1:1、4:3、16:9 等比例自动裁剪选中图片，不拉伸变形，可选择居中/顶部/底部/左侧/右侧锚点。"/>
+          <button id="btnResetPic" label="重置图片" showImage="false" onAction="SF_OnResetPicture" screentip="重置图片" supertip="清除选中图片（未选中则当前页全部图片）的裁剪、亮度与对比度调整，恢复原始状态。"/>
+        </group>
+        <group id="grpPosFmt" label="位置与格式">
+          <menu id="mnuPos" label="位置与尺寸" size="large" image="icAlign" screentip="位置与尺寸剪贴板" supertip="复制/粘贴/交换位置，复制相对页面位置，以及单独复制粘贴宽度或高度。">
+            <button id="btnCopyPos" label="复制位置" onAction="SF_OnCopyPos" screentip="复制位置" supertip="记录选中对象的左上角坐标。"/>
+            <button id="btnPastePos" label="粘贴位置" onAction="SF_OnPastePos" screentip="粘贴位置" supertip="把对象移到已复制的坐标位置。"/>
+            <button id="btnSwapPos" label="交换位置" onAction="SF_OnSwapPos" screentip="交换两个对象的位置" supertip="正好选中 2 个对象，按中心互换位置。"/>
+            <menuSeparator id="sepPos1"/>
+            <button id="btnCopyRelPos" label="复制相对位置" onAction="SF_OnCopyRelPos" screentip="复制相对页面位置" supertip="记录对象左上角在幻灯片中的相对百分比位置。"/>
+            <button id="btnPasteRelPos" label="粘贴相对位置" onAction="SF_OnPasteRelPos" screentip="粘贴相对页面位置" supertip="按复制的页面百分比定位选中对象。"/>
+            <menuSeparator id="sepPos2"/>
+            <button id="btnCopyW" label="复制宽度" onAction="SF_OnCopyWidth"/>
+            <button id="btnPasteW" label="粘贴宽度" onAction="SF_OnPasteWidth" screentip="粘贴宽度" supertip="只把宽度设为已复制值，高度保持不变。"/>
+            <button id="btnCopyH" label="复制高度" onAction="SF_OnCopyHeight"/>
+            <button id="btnPasteH" label="粘贴高度" onAction="SF_OnPasteHeight" screentip="粘贴高度" supertip="只把高度设为已复制值，宽度保持不变。"/>
+          </menu>
+          <menu id="mnuFmt" label="格式刷" size="large" image="icCropCopy" screentip="形状/文字/组格式刷" supertip="复制并粘贴通用形状格式、文字格式或组合内对应子对象的格式。">
+            <button id="btnCopyShapeFmt" label="复制形状格式" onAction="SF_OnCopyShapeFmt" screentip="复制形状格式" supertip="复制形状的填充、线条、效果等格式（跳过图片）。"/>
+            <button id="btnPasteShapeFmt" label="粘贴形状格式" onAction="SF_OnPasteShapeFmt"/>
+            <menuSeparator id="sepFmt1"/>
+            <button id="btnCopyTextFmt" label="复制文字格式" onAction="SF_OnCopyTextFmt"/>
+            <button id="btnPasteTextFmt" label="粘贴文字格式" onAction="SF_OnPasteTextFmt"/>
+            <menuSeparator id="sepFmt2"/>
+            <button id="btnCopyGroupFmt" label="复制组格式" onAction="SF_OnCopyGroupFmt" screentip="复制组格式" supertip="记录组合内各子对象的格式；粘贴时套用到子对象数量相同的目标组合。"/>
+            <button id="btnPasteGroupFmt" label="粘贴组格式" onAction="SF_OnPasteGroupFmt"/>
+          </menu>
+        </group>
+        <group id="grpExport" label="导出">
+          <button id="btnExport" label="高清导出" size="large" image="icExport" onAction="SF_OnExport" keytip="E" screentip="高清导出" supertip="把当前幻灯片、所有幻灯片、选中对象、选区拼图或选中图片原图按 150/300/600/1200 DPI 导出为 PNG/JPEG/TIFF/PDF；支持期刊尺寸预设（宽度 mm + DPI，可保存自定义）、选中对象合并导出矢量 PDF、选区透明背景 PNG；紧凑导出可显示进度并按 Esc 取消。"/>
+          <button id="btnExportSelPdf" label="选中导出 PDF" showImage="false" onAction="SF_OnExportSelectionPDF" screentip="导出选中对象为 PDF" supertip="把当前选中的图片、形状、组合或标注导出为一个紧凑页面的矢量 PDF（默认输出文件夹）。"/>
+          <button id="btnExportTrans" label="透明背景 PNG" showImage="false" onAction="SF_OnExportTransparent" screentip="选区透明背景 PNG" supertip="把当前选中对象按 300 DPI 导出为透明背景 PNG（保留抗锯齿边缘），输出到默认输出文件夹。"/>
+          <button id="btnCopyBig" label="复制大图" showImage="false" onAction="SF_OnCopyBig" screentip="复制当前页大图到剪贴板" supertip="把当前幻灯片按 300 DPI 复制为位图到剪贴板，可直接粘贴到微信、Word、邮件。"/>
+          <button id="btnExportOrig" label="导出原图" showImage="false" onAction="SF_OnExportOriginal" screentip="导出原始像素图片" supertip="对选中图片忽略裁剪、亮度/对比度调整，按原始像素导出 PNG 到默认输出文件夹的“原图”子文件夹。"/>
+        </group>
+        <group id="grpTools" label="样式与工具">
+          <menu id="mnuTools" label="更多工具" size="large" image="icLabel" screentip="样式方案 / 图像工具 / 质检" supertip="样式方案、图文同缩、批量插入、打开原图、全选对象、显著性标注与图版质检。">
+            <button id="btnPreset" label="样式方案…" onAction="SF_OnPreset" screentip="保存/套用组图样式方案" supertip="保存整套布局、标签与图注样式，并一键套用到当前页或所有幻灯片。"/>
+            <button id="btnScaleTogether" label="图文同缩…" onAction="SF_OnScaleTogether" screentip="图片与文字同步缩放" supertip="选中图片/文字/组合后输入百分比，按同一比例缩放位置、大小、字号与线宽。"/>
+            <menuSeparator id="sepTools1"/>
+            <button id="btnInsertBatch" label="批量插入图片…" onAction="SF_OnInsertBatch" screentip="批量插入并自动排版" supertip="多选图片按文件名自然排序插入当前页，自动缩放到网格内并记录原图路径。"/>
+            <button id="btnOpenOrig" label="打开原图" onAction="SF_OnOpenOriginal" screentip="打开图片对应的原始文件" supertip="通过“批量插入图片”导入的图片可直接打开原图文件；其它图片打开 300 DPI 渲染图。"/>
+            <menuSeparator id="sepTools2"/>
+            <button id="btnSelectAllText" label="全选文本框" onAction="SF_OnSelectAllText" screentip="全选当前页文本框" supertip="选中当前幻灯片中的全部文本框。"/>
+            <button id="btnSelectAllPics" label="全选图片" onAction="SF_OnSelectAllPics" screentip="全选当前页图片" supertip="选中当前幻灯片中的全部顶层图片。"/>
+            <menuSeparator id="sepTools3"/>
+            <button id="btnSignif" label="显著性标注…" onAction="SF_OnSignif" screentip="显著性标注 / 科研符号" supertip="添加 *, **, ***, ns, p 值等文字，或绘制比较括号/箭头；支持自定义文字与颜色。"/>
+            <button id="btnQA" label="图版质检…" onAction="SF_OnQA" screentip="图版质检报告" supertip="扫描整篇演示文稿，检查缺图注、图号重复/跳号、标签重复等问题，可导出 CSV 清单。"/>
+          </menu>
+        </group>
+        <group id="grpHelp" label="帮助">
+          <button id="btnHelp" label="使用说明" size="large" image="icHelp" onAction="SF_OnHelp" keytip="H" screentip="使用说明" supertip="查看所有功能的详细使用方法和操作提示。"/>
+          <button id="btnAbout" label="关于" showImage="false" onAction="SF_OnAbout" keytip="B" screentip="关于 SciPanel 与快捷键" supertip="查看版本、功能摘要与常用快捷键（含 KeyTips）。"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

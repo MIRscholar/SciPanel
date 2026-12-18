@@ -1,0 +1,19 @@
+# Build outputs
+build/tmp/
+dist/SciPanel.ppam
+dist/SciPanel_v*_Setup.exe
+dist/SciPanel_v*_Setup.zip
+
+# Local staging folder for GitHub Releases uploads (not committed)
+release/
+
+# Logs and temporary files
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor folders
+.vscode/
+.idea/

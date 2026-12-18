@@ -4,6 +4,48 @@ SciPanel 是一个面向科研绘图的 **Microsoft PowerPoint VBA 加载项**�
 
 当前版本：**v3.4.0**
 
+![SciPanel 功能总览](docs/images/banner/overview.png)
+
+## 功能演示
+
+### 快速开始
+
+![四步开始使用 SciPanel](docs/images/workflows/quick-start.png)
+
+### 一键组图与面板标签
+
+![一键组图与面板标签效果](docs/images/demos/demo-grid.png)
+
+按住 Ctrl 多选至少 2 张图片后点击“一键组图”，可设置列数、横纵间距、外边距、组图总宽、是否自动缩放以及是否自动添加 A/B/C 面板标签；示例为 2×2 网格、总宽 17.5 cm。
+
+### 制作放大图
+
+![制作放大图对话框](docs/images/features/inset-dialog.png)
+
+![制作放大图效果](docs/images/demos/demo-inset.png)
+
+在预览图上拖动框选要放大的区域，也可直接输入选区宽/高（pt）或勾选“正方形”精确框选。自动模式在左右放置时放大到与主图等高、上下放置时与主图等宽，并自动计算与标注放大倍数（图中为 ×2.94）；连接线和放大图会自动组合，也支持手动指定倍数。
+
+### 多通道荧光合并
+
+![多通道荧光合并效果](docs/images/demos/demo-channels.png)
+
+按住 Ctrl 选择 2–3 张同像素尺寸的单通道图片（按阅读顺序对应通道 1/2/3），选择 DAPI、GFP、RFP、mCherry、Cy5 等预设或自定义颜色与强度，一键生成合并彩色图并保留源图。
+
+### 伪彩处理
+
+![灰度转 Fire 伪彩前后对比](docs/images/demos/demo-imageproc.png)
+
+选中图片后选择 Fire、Viridis、Plasma、Jet 等 13 种 LUT 之一，可设置亮度截断与反相；处理结果保留原位置、大小、裁剪和边框。
+
+### 显著性标注
+
+![显著性标注效果](docs/images/demos/demo-signif.png)
+
+选中要比较的对象后可添加 `*`、`**`、`***`、`ns`、p 值等显著性文字，或绘制比较括号/箭头；可设置位置、偏移、字号与颜色。示例展示了比较括号 `***` 与文字符号 `ns`。
+
+> 更多功能截图与补充规范见 [docs/images/README.md](docs/images/README.md)。
+
 ## 功能特性
 
 - **组图与排版**：一键组图、拼图模板、对齐与分布、横向/纵向排列、同宽/同高/同尺寸、位置与尺寸复制粘贴、格式刷、图文同缩。
@@ -70,6 +112,8 @@ SciPanel/
 │  ├─ uninstall.ps1         # 卸载脚本
 │  ├─ Install_SciPanel.bat
 │  └─ Uninstall_SciPanel.bat
+├─ docs/
+│  └─ images/               # README 演示图片、界面截图与图片规范
 └─ release/                 # 本地存放安装包，用于上传到 GitHub Releases（不提交到 Git）
 ```
 

@@ -124,6 +124,10 @@ SciPanel/
 - 插件文件未做商业代码签名，部分系统可能给出未知发布者提示。
 - 建议在批量操作前先保存演示文稿。
 
+## 支持项目
+
+如果 SciPanel 对你的科研绘图有帮助，欢迎到 [GitHub 仓库](https://github.com/MIRscholar/SciPanel) 点一个 **Star**，也可以把它分享给有需要的同学和同事；使用中遇到问题或有改进建议，欢迎提交 Issue。你的支持会帮助这个项目持续更新。
+
 ## 许可证
 
 本项目采用 [MIT License](LICENSE) 开源。

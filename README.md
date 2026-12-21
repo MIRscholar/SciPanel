@@ -2,7 +2,7 @@
 
 SciPanel 是一个面向科研绘图的 **Microsoft PowerPoint VBA 加载项**，把常用的组图、标注、图像处理与高清导出功能集中到 PowerPoint 功能区的 `SciPanel` 选项卡中，适合制作论文图版、汇报插图和期刊投稿图片。
 
-当前版本：**v3.4.0**
+当前版本：**v3.5.0**
 
 ![SciPanel 功能总览](docs/images/banner/overview.png)
 
@@ -58,6 +58,7 @@ SciPanel 是一个面向科研绘图的 **Microsoft PowerPoint VBA 加载项**�
 - **导出与素材**：高清导出 PNG/JPEG/TIFF/PDF、期刊尺寸预设（mm/DPI）、选区拼图（白底/透明 PNG）、导出原图、复制大图、批量插入图片与打开原图、本地素材库。
 - **富文本与公式**：Markdown 文本框/转富文本、LaTeX 公式转图片、黑底白字转换。
 - **清理与帮助**：按类型清除本插件生成的标注、使用说明与快捷键提示。
+- **Prism 对象兼容**：支持 GraphPad Prism 直接粘贴到 PowerPoint 的嵌入对象（Prism OLE），可参与组图、标签、图注、放大图、标尺、裁剪、调色与显著性标注等。
 
 > LaTeX 公式转图片需要本机安装 Python 与 `matplotlib`，其余主要功能不依赖 Python。
 

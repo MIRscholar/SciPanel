@@ -94,6 +94,7 @@ Public Function SFHelp_Text() As String
     s = s & "【清除标注】" & vbCrLf
     s = s & "『清除标注』菜单可按类型清除当前幻灯片上由本插件生成的标签、图注/标题、显著性标注、标尺、放大图（含选区框）。组合内部的标注不会被自动清除，可先取消组合。" & vbCrLf & vbCrLf
     s = s & "【小提示】" & vbCrLf
+    s = s & "· 支持普通图片以及 GraphPad Prism 直接粘贴到 PowerPoint 的嵌入对象（Prism OLE），可参与组图、标签、图注、放大图、标尺、裁剪、调色与显著性标注等。" & vbCrLf
     s = s & "· 多数调整功能遵循『有选中则处理选中图片，未选中则处理当前页全部图片』。" & vbCrLf
     s = s & "· 悬浮鼠标在功能区按钮上可查看功能提示。" & vbCrLf
     s = s & "· 建议先保存演示文稿，再批量操作。"

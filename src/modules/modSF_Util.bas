@@ -5,7 +5,7 @@ Option Explicit
 ' ============================================================
 
 Public Const SF_TITLE As String = "SciPanel"
-Public Const SF_VERSION As String = "3.4.0"
+Public Const SF_VERSION As String = "3.5.0"
 Public Const SF_KIND As String = "SciFig_Kind"
 Public Const SF_NUM As String = "SciFig_Num"
 Public Const SF_UI_FONT As String = "Microsoft YaHei UI"
@@ -50,11 +50,24 @@ Public Function SFSelectionShapes() As ShapeRange
     End If
 End Function
 
+Public Function SFIsPrismObject(ByVal sh As Shape) As Boolean
+    Dim pid As String
+    If sh Is Nothing Then Exit Function
+    On Error Resume Next
+    If sh.Type <> msoEmbeddedOLEObject And sh.Type <> msoLinkedOLEObject Then Exit Function
+    pid = CStr(sh.OLEFormat.ProgID)
+    On Error GoTo 0
+    If InStr(1, pid, "prism", vbTextCompare) > 0 Then SFIsPrismObject = True
+    If InStr(1, pid, "graphpad", vbTextCompare) > 0 Then SFIsPrismObject = True
+End Function
+
 Public Function SFIsPicture(ByVal sh As Shape) As Boolean
     If sh Is Nothing Then Exit Function
     On Error Resume Next
     If sh.Type = msoPicture Or sh.Type = msoLinkedPicture Then
         SFIsPicture = True
+    ElseIf sh.Type = msoEmbeddedOLEObject Or sh.Type = msoLinkedOLEObject Then
+        If SFIsPrismObject(sh) Then SFIsPicture = True
     ElseIf sh.Type = msoPlaceholder Then
         If sh.PlaceholderFormat.ContainedType = msoPicture Then SFIsPicture = True
     End If

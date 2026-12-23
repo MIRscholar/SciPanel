@@ -44,6 +44,8 @@ SciPanel 是一个面向科研绘图的 **Microsoft PowerPoint VBA 加载项**�
 
 选中要比较的对象后可添加 `*`、`**`、`***`、`ns`、p 值等显著性文字，或绘制比较括号/箭头；可设置位置、偏移、字号与颜色。示例展示了比较括号 `***` 与文字符号 `ns`。
 
+> 演示图使用 ImageJ 官方随附的真实显微样本（三通道免疫荧光、去卷积荧光、扫描电镜与明场显微）制作，不含 AI 生成图片；具体素材出处与许可说明见 [docs/images/README.md](docs/images/README.md)。
+>
 > 更多功能截图与补充规范见 [docs/images/README.md](docs/images/README.md)。
 
 ## 功能特性

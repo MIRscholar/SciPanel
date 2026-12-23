@@ -2,6 +2,10 @@
 
 SciPanel 是一个面向科研绘图的 **Microsoft PowerPoint VBA 加载项**，把常用的组图、标注、图像处理与高清导出功能集中到 PowerPoint 功能区的 `SciPanel` 选项卡中，适合制作论文图版、汇报插图和期刊投稿图片。
 
+> **从原始实验图到投稿图版：免费开源、Windows 零依赖、真实公开样本实测**
+>
+> 成对使用：[IQA_Tools](https://github.com/MIRscholar/IQA_Tools)（ImageJ 定量与 QC 核查）→ SciPanel（PowerPoint 组图、伪彩、标注与期刊尺寸导出）。先定量、后成图，一站式完成论文图版。
+
 当前版本：**v3.5.0**
 
 ![SciPanel 功能总览](docs/images/banner/overview.png)
@@ -129,7 +133,7 @@ SciPanel/
 
 ## 支持项目
 
-如果 SciPanel 对你的科研绘图有帮助，欢迎到 [GitHub 仓库](https://github.com/MIRscholar/SciPanel) 点一个 **Star**，也可以把它分享给有需要的同学和同事；使用中遇到问题或有改进建议，欢迎提交 Issue。你的支持会帮助这个项目持续更新。
+如果 SciPanel 对你的科研绘图有帮助，欢迎到 [GitHub 仓库](https://github.com/MIRscholar/SciPanel) 点一个 **Star**，也可以把它分享给有需要的同学和同事；使用中遇到问题或有改进建议，欢迎提交 Issue。你的支持会帮助这个项目持续更新。也欢迎关注配套的 [IQA_Tools](https://github.com/MIRscholar/IQA_Tools)（ImageJ 影像定量分析工具箱），两个项目可串成「先定量、后成图」的完整工作流。
 
 ## 许可证
 

@@ -150,9 +150,9 @@ Public Sub SFArrange_SameSize(ByVal modeKey As String)
     Dim i As Long, cnt As Long
     Dim newW As Single, newH As Single, sc As Single
     Dim wasLocked As Long
-    Set pics = SFSelectedPictures(True)
+    Set pics = SFSelectedFigures(True)
     If pics.Count < 2 Then
-        SFMsg "请先按住 Ctrl 多选至少 2 张图片。"
+        SFMsg "请先按住 Ctrl 多选至少 2 个图片、组合或形状。"
         Exit Sub
     End If
     Set refPic = pics(1)

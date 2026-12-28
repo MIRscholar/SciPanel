@@ -17,9 +17,9 @@ End Sub
 
 Public Sub SFGrid_Apply(ByVal cols As Long, ByVal gap As Single, ByVal pad As Single, ByVal autoSize As Boolean, ByVal addLabels As Boolean, ByVal labelSeq As String, ByVal groupAll As Boolean, Optional ByVal gapY As Single = -1, Optional ByVal targetWidthCm As Single = 0)
     Dim pics As Collection
-    Set pics = SFSelectedPictures(True)
+    Set pics = SFSelectedFigures(True)
     If pics.Count < 2 Then
-        SFMsg "请先按住 Ctrl 多选至少 2 张图片，再执行『一键组图』。"
+        SFMsg "请先按住 Ctrl 多选至少 2 个图片、组合或形状，再执行『一键组图』。"
         Exit Sub
     End If
     If gapY < 0 Then gapY = gap
@@ -190,9 +190,9 @@ Public Function SFGrid_ApplyTemplate(ByVal layoutKey As String, ByVal gap As Sin
     Dim rowW As Single, rowL As Single, cntInRow As Long
     Dim labels As Collection, names() As Variant, k As Long
 
-    Set pics = SFSelectedPictures(True)
+    Set pics = SFSelectedFigures(True)
     If pics.Count < 2 Then
-        SFMsg "请先按住 Ctrl 多选至少 2 张图片，再套用拼图模板。"
+        SFMsg "请先按住 Ctrl 多选至少 2 个图片、组合或形状，再套用拼图模板。"
         Exit Function
     End If
     n = pics.Count

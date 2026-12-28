@@ -46,9 +46,9 @@ Public Function SFCaption_Apply(ByVal captionText As String, ByVal prefix As Str
     Dim w As Single, h As Single
     Dim isAbove As Boolean, alignLeft As Boolean
 
-    Set pics = SFTargetPictures(True)
+    Set pics = SFTargetFigures(True)
     If pics.Count = 0 Then
-        SFMsg "未找到图片。请选中图片，或切换到包含图片的幻灯片。"
+        SFMsg "未找到图片、组合或形状。请选中要处理的对象，或切换到包含图片/形状的幻灯片。"
         SFCaption_Apply = 0
         Exit Function
     End If

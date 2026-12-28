@@ -178,7 +178,7 @@ Public Function SFPreset_Apply(ByVal nm As String, ByVal scopeAll As Boolean) As
         If scopeAll Or s.SlideIndex = activeIdx Then
             Set pics = New Collection
             For i = 1 To s.Shapes.Count
-                If SFIsPicture(s.Shapes(i)) Then pics.Add s.Shapes(i)
+                If SFIsFigure(s.Shapes(i)) Then pics.Add s.Shapes(i)
             Next i
             If pics.Count > 0 Then
                 If pics.Count >= 2 Then
@@ -197,6 +197,6 @@ Public Function SFPreset_Apply(ByVal nm As String, ByVal scopeAll As Boolean) As
     Next s
     On Error Resume Next
     On Error GoTo 0
-    SFMsg "已套用样式方案『" & nm & "』：" & vbCrLf & "更新 " & CStr(sheets) & " 页、" & CStr(npics) & " 张图片；统一标签样式并更新 " & CStr(cntCap) & " 条图注字体。"
+    SFMsg "已套用样式方案『" & nm & "』：" & vbCrLf & "更新 " & CStr(sheets) & " 页、" & CStr(npics) & " 个图项；统一标签样式并更新 " & CStr(cntCap) & " 条图注字体。"
     SFPreset_Apply = sheets
 End Function

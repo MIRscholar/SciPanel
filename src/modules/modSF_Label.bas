@@ -184,12 +184,21 @@ Private Sub SFLabel_Collect(ByVal shapes As Object, ByVal pics As Collection, By
     Dim i As Long, sh As Shape
     For i = 1 To shapes.Count
         Set sh = shapes(i)
-        If SFIsPicture(sh) Then
-            pics.Add sh
-        ElseIf SFGetTag(sh, SF_KIND) = "PanelLabel" Then
+        If SFGetTag(sh, SF_KIND) = "PanelLabel" Then
             lbls.Add sh
+        ElseIf SFIsFigure(sh) Then
+            pics.Add sh
         End If
-        If sh.Type = msoGroup Then SFLabel_Collect sh.GroupItems, pics, lbls
+        If sh.Type = msoGroup Then SFLabel_CollectLabels sh.GroupItems, lbls
+    Next i
+End Sub
+
+Private Sub SFLabel_CollectLabels(ByVal shapes As Object, ByVal lbls As Collection)
+    Dim i As Long, sh As Shape
+    For i = 1 To shapes.Count
+        Set sh = shapes(i)
+        If SFGetTag(sh, SF_KIND) = "PanelLabel" Then lbls.Add sh
+        If sh.Type = msoGroup Then SFLabel_CollectLabels sh.GroupItems, lbls
     Next i
 End Sub
 
@@ -327,9 +336,9 @@ End Sub
 
 Public Sub SFLabel_Apply(ByVal seqType As String, ByVal startIdx As Long, ByVal prefix As String, ByVal posKey As String, ByVal styleKey As String, ByVal fontName As String, ByVal fontSize As Single, ByVal offset As Single)
     Dim pics As Collection
-    Set pics = SFTargetPictures(True)
+    Set pics = SFTargetFigures(True)
     If pics.Count = 0 Then
-        SFMsg "未找到图片。请选中图片，或切换到包含图片的幻灯片。"
+        SFMsg "未找到图片、组合或形状。请选中要处理的对象，或切换到包含图片/形状的幻灯片。"
         Exit Sub
     End If
     SFLabel_AddToPictures pics, seqType, startIdx, prefix, posKey, styleKey, fontName, fontSize, offset

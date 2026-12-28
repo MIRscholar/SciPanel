@@ -20,8 +20,8 @@ End Function
 
 Public Sub SF_OnGrid(control As IRibbonControl)
     On Error GoTo Eh
-    If SFSelectedPictures(True).Count < 2 Then
-        SFMsg "请先按住 Ctrl 多选至少 2 张图片，再执行『一键组图』。"
+    If SFSelectedFigures(True).Count < 2 Then
+        SFMsg "请先按住 Ctrl 多选至少 2 个图片、组合或形状，再执行『一键组图』。"
         Exit Sub
     End If
     frmGrid.Show vbModal
@@ -32,8 +32,8 @@ End Sub
 
 Public Sub SF_OnLabel(control As IRibbonControl)
     On Error GoTo Eh
-    If SFTargetPictures(True).Count = 0 Then
-        SFMsg "未找到图片。请选中图片，或切换到包含图片的幻灯片。"
+    If SFTargetFigures(True).Count = 0 Then
+        SFMsg "未找到图片、组合或形状。请选中要处理的对象，或切换到包含图片/形状的幻灯片。"
         Exit Sub
     End If
     frmLabel.Show vbModal
@@ -44,8 +44,8 @@ End Sub
 
 Public Sub SF_OnCaption(control As IRibbonControl)
     On Error GoTo Eh
-    If SFTargetPictures(True).Count = 0 Then
-        SFMsg "未找到图片。请选中图片，或切换到包含图片的幻灯片。"
+    If SFTargetFigures(True).Count = 0 Then
+        SFMsg "未找到图片、组合或形状。请选中要处理的对象，或切换到包含图片/形状的幻灯片。"
         Exit Sub
     End If
     frmCaption.Show vbModal
@@ -133,8 +133,8 @@ End Sub
 
 Public Sub SF_OnScale(control As IRibbonControl)
     On Error GoTo Eh
-    If SFSelectedPictures(True).Count = 0 Then
-        SFMsg "请先选中要添加标尺的图片（可多选）。"
+    If SFSelectedFigures(True).Count = 0 Then
+        SFMsg "请先选中要添加标尺的图片、组合或形状（可多选）。"
         Exit Sub
     End If
     frmScaleBar.Show vbModal
@@ -725,8 +725,8 @@ End Sub
 
 Public Sub SF_OnTemplate(control As IRibbonControl)
     On Error GoTo Eh
-    If SFSelectedPictures(True).Count < 2 Then
-        SFMsg "请先按住 Ctrl 多选至少 2 张图片，再使用『拼图模板』。"
+    If SFSelectedFigures(True).Count < 2 Then
+        SFMsg "请先按住 Ctrl 多选至少 2 个图片、组合或形状，再使用『拼图模板』。"
         Exit Sub
     End If
     frmTemplate.Show vbModal

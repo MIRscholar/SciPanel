@@ -6,7 +6,7 @@ SciPanel 是一个面向科研绘图的 **Microsoft PowerPoint VBA 加载项**�
 >
 > 成对使用：[IQA_Tools](https://github.com/MIRscholar/IQA_Tools)（ImageJ 定量与 QC 核查）→ SciPanel（PowerPoint 组图、伪彩、标注与期刊尺寸导出）。先定量、后成图，一站式完成论文图版。
 
-当前版本：**v3.5.0**
+当前版本：**v3.6.0**
 
 ![SciPanel 功能总览](docs/images/banner/overview.png)
 
@@ -65,6 +65,7 @@ SciPanel 是一个面向科研绘图的 **Microsoft PowerPoint VBA 加载项**�
 - **富文本与公式**：Markdown 文本框/转富文本、LaTeX 公式转图片、黑底白字转换。
 - **清理与帮助**：按类型清除本插件生成的标注、使用说明与快捷键提示。
 - **Prism 对象兼容**：支持 GraphPad Prism 直接粘贴到 PowerPoint 的嵌入对象（Prism OLE），可参与组图、标签、图注、放大图、标尺、裁剪、调色与显著性标注等。
+- **组合与形状支持**：已组合的图片/对象以及插入的形状、文本框、图表等都可作为单个图项参与一键组图、拼图模板、面板标签、图注、同尺寸、快捷排列、标尺与样式方案；插入的形状也可勾选“组合为整体”一键组合。
 
 > LaTeX 公式转图片需要本机安装 Python 与 `matplotlib`，其余主要功能不依赖 Python。
 

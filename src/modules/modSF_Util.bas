@@ -5,7 +5,7 @@ Option Explicit
 ' ============================================================
 
 Public Const SF_TITLE As String = "SciPanel"
-Public Const SF_VERSION As String = "3.5.0"
+Public Const SF_VERSION As String = "3.6.0"
 Public Const SF_KIND As String = "SciFig_Kind"
 Public Const SF_NUM As String = "SciFig_Num"
 Public Const SF_UI_FONT As String = "Microsoft YaHei UI"
@@ -79,6 +79,33 @@ Public Function SFIsLine(ByVal sh As Shape) As Boolean
     SFIsLine = (sh.Type = msoLine)
 End Function
 
+' 可用于组图/排列/标签/图注等版面操作的图项：
+' 普通图片、Prism 嵌入对象、已组合的对象、插入的形状/文本框/图表等；
+' 排除直线与连接线、本插件生成的标注/辅助对象、不可见或过小对象。
+Public Function SFIsFigure(ByVal sh As Shape) As Boolean
+    Dim k As String
+    If sh Is Nothing Then Exit Function
+    If SFIsPicture(sh) Then
+        SFIsFigure = True
+        Exit Function
+    End If
+    On Error Resume Next
+    If sh.Visible <> msoTrue Then Exit Function
+    If sh.Width < 1 Or sh.Height < 1 Then Exit Function
+    k = SFGetTag(sh, SF_KIND)
+    On Error GoTo 0
+    If Len(k) > 0 And k <> "InsetGroup" Then Exit Function
+    If sh.Type = msoGroup Then
+        SFIsFigure = True
+        Exit Function
+    End If
+    If sh.Type = msoLine Then Exit Function
+    Select Case sh.Type
+        Case msoAutoShape, msoCallout, msoFreeform, msoTextBox, msoChart, msoTable, msoEmbeddedOLEObject, msoLinkedOLEObject
+            SFIsFigure = True
+    End Select
+End Function
+
 Public Sub SFSortReadingOrder(ByRef arr() As Shape, ByVal n As Long)
     Dim i As Long, j As Long
     Dim tmp As Shape
@@ -132,6 +159,31 @@ Public Function SFSelectedPictures(Optional ByVal sortOrder As Boolean = True) A
     Set SFSelectedPictures = SFPicturesFromRange(SFSelectionShapes(), sortOrder)
 End Function
 
+Public Function SFFiguresFromRange(ByVal sr As ShapeRange, Optional ByVal sortOrder As Boolean = True) As Collection
+    Dim col As New Collection
+    Dim arr() As Shape, n As Long, i As Long
+    If sr Is Nothing Then
+        Set SFFiguresFromRange = col
+        Exit Function
+    End If
+    For i = 1 To sr.Count
+        If SFIsFigure(sr(i)) Then
+            n = n + 1
+            ReDim Preserve arr(1 To n)
+            Set arr(n) = sr(i)
+        End If
+    Next i
+    If sortOrder And n > 1 Then SFSortReadingOrder arr, n
+    For i = 1 To n
+        col.Add arr(i)
+    Next i
+    Set SFFiguresFromRange = col
+End Function
+
+Public Function SFSelectedFigures(Optional ByVal sortOrder As Boolean = True) As Collection
+    Set SFSelectedFigures = SFFiguresFromRange(SFSelectionShapes(), sortOrder)
+End Function
+
 ' 选中范围内有图片则用选中的；否则用当前幻灯片的全部图片
 Public Function SFTargetPictures(Optional ByVal sortOrder As Boolean = True) As Collection
     Dim col As New Collection
@@ -166,6 +218,42 @@ Public Function SFTargetPictures(Optional ByVal sortOrder As Boolean = True) As 
         col.Add arr(i)
     Next i
     Set SFTargetPictures = col
+End Function
+
+' 选中范围内有图项则用选中的；否则用当前幻灯片的全部顶层图项（图片/组合/形状）
+Public Function SFTargetFigures(Optional ByVal sortOrder As Boolean = True) As Collection
+    Dim col As New Collection
+    Dim arr() As Shape, n As Long, i As Long
+    Dim sr As ShapeRange, s As Slide
+    Set sr = SFSelectionShapes()
+    If Not sr Is Nothing Then
+        For i = 1 To sr.Count
+            If SFIsFigure(sr(i)) Then
+                n = n + 1
+                ReDim Preserve arr(1 To n)
+                Set arr(n) = sr(i)
+            End If
+        Next i
+    End If
+    If n = 0 Then
+        Set s = SFActiveSlide()
+        If s Is Nothing Then
+            Set SFTargetFigures = col
+            Exit Function
+        End If
+        For i = 1 To s.Shapes.Count
+            If SFIsFigure(s.Shapes(i)) Then
+                n = n + 1
+                ReDim Preserve arr(1 To n)
+                Set arr(n) = s.Shapes(i)
+            End If
+        Next i
+    End If
+    If sortOrder And n > 1 Then SFSortReadingOrder arr, n
+    For i = 1 To n
+        col.Add arr(i)
+    Next i
+    Set SFTargetFigures = col
 End Function
 
 Public Function SFSelectedLine() As Shape

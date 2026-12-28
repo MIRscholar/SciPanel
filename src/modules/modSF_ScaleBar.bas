@@ -20,11 +20,11 @@ Public Sub SFScale_Apply(ByVal useLine As Boolean, ByVal refLen As Double, ByVal
     If Len(unitName) = 0 Then unitName = "μm"
     If thick <= 0 Then thick = 3
 
-    Set pics = SFSelectedPictures(True)
+    Set pics = SFSelectedFigures(True)
     If useLine Then
         Set lnRef = SFSelectedLine()
         If lnRef Is Nothing Or pics.Count <> 1 Then
-            SFMsg "使用『参考线条校准』时，请同时选中 1 张图片和 1 条直线（按住 Ctrl 依次点击）。"
+            SFMsg "使用『参考线条校准』时，请同时选中 1 个图片/组合/形状和 1 条直线（按住 Ctrl 依次点击）。"
             Exit Sub
         End If
         lineLen = Sqr(lnRef.Width * lnRef.Width + lnRef.Height * lnRef.Height)
@@ -36,7 +36,7 @@ Public Sub SFScale_Apply(ByVal useLine As Boolean, ByVal refLen As Double, ByVal
         refPics.Add pics(1)
     Else
         If pics.Count = 0 Then
-            SFMsg "请先选中要添加标尺的图片（可多选）。"
+            SFMsg "请先选中要添加标尺的图片、组合或形状（可多选）。"
             Exit Sub
         End If
         Set refPics = pics
